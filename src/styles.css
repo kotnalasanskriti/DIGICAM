@@ -995,3 +995,382 @@ input {
     -webkit-tap-highlight-color: transparent;
   }
 }
+/* =========================================
+   DIGICAM FILTER STUDIO
+========================================= */
+
+.filter-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.filter-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-heading b {
+  color: var(--ui-text);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .07em;
+}
+
+.filter-heading small {
+  color: var(--ui-muted);
+  font-size: 9px;
+}
+
+.filter-heading > span {
+  color: var(--ui-accent);
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.filter-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-accent) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-preset {
+  flex: 0 0 92px;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  background: var(--ui-bg-soft);
+  color: var(--ui-text);
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease,
+    background .2s ease;
+}
+
+.filter-preset:hover {
+  transform: translateY(-2px);
+}
+
+.filter-preset.selected {
+  border: 1px solid var(--ui-accent);
+  background: var(--ui-accent-soft);
+  box-shadow: 0 0 0 1px var(--ui-accent);
+}
+
+.filter-swatch {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 65px;
+  overflow: hidden;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 65% 25%, #f2d6b5 0 9%, transparent 10%),
+    linear-gradient(135deg, #8a9b91 0%, #c8a88e 45%, #515d63 100%);
+}
+
+.filter-swatch i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(
+    145deg,
+    transparent 25%,
+    #ffffff28 50%,
+    #00000020 100%
+  );
+}
+
+.filter-preset > b {
+  color: var(--ui-accent);
+  font: 8px 'DM Mono', monospace;
+}
+
+.filter-preset > small {
+  width: 100%;
+  overflow: hidden;
+  color: var(--ui-text);
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: .04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   MOBILE CAMERA-FIRST EXPERIENCE
+========================================= */
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .topbar {
+    height: 58px;
+  }
+
+  .intro {
+    padding: 20px 0 17px;
+  }
+
+  .intro h1 {
+    font-size: clamp(30px, 9vw, 39px);
+    line-height: 1.08;
+  }
+
+  .intro-copy {
+    font-size: 10px;
+    line-height: 1.6;
+    max-width: 270px;
+  }
+
+  .intro-side {
+    display: none;
+  }
+
+  .intro .eyebrow {
+    font-size: 7px;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  .camera-column {
+    width: 100%;
+  }
+
+  .camera-column > .section-head {
+    margin-bottom: 10px;
+  }
+
+  .camera-shell {
+    width: 100%;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .camera-top {
+    height: 29px;
+  }
+
+  .viewfinder-wrap {
+    padding: 5px;
+  }
+
+  .viewfinder {
+    min-height: 240px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .camera-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .camera-bottom {
+    height: 72px;
+    padding: 0 5px;
+  }
+
+  .bottom-readout span {
+    font-size: 6px;
+  }
+
+  .bottom-readout b {
+    font-size: 7px;
+  }
+
+  .shutter {
+    width: 51px;
+    height: 51px;
+  }
+
+  .shutter span {
+    width: 37px;
+    height: 37px;
+  }
+
+  .shutter-wrap small {
+    font-size: 7px;
+  }
+
+  .camera-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .camera-actions .primary-btn {
+    flex: 1;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 9px;
+  }
+
+  .camera-actions .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .controls-column {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    width: 100%;
+  }
+
+  .controls-column > .section-head {
+    margin-bottom: 0;
+  }
+
+  .controls-column .control-card {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .filter-card {
+    padding: 14px 10px !important;
+  }
+
+  .filter-carousel {
+    gap: 9px;
+    margin-right: -10px;
+    padding-right: 10px;
+  }
+
+  .filter-preset {
+    flex-basis: 100px;
+    min-width: 100px;
+  }
+
+  .filter-swatch {
+    height: 75px;
+  }
+
+  .mode-options button {
+    min-height: 42px;
+  }
+
+  .range-control input {
+    min-height: 25px;
+  }
+
+  .toggle-row {
+    min-height: 55px;
+  }
+
+  .switch {
+    flex-shrink: 0;
+  }
+
+  .timer-options button {
+    min-height: 38px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .roll-section {
+    margin-top: 30px;
+  }
+
+  .recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .gallery-modal {
+    width: 100%;
+    max-height: 90dvh;
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .gallery-shot-meta {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  footer {
+    line-height: 1.8;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .app-shell {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .intro h1 {
+    font-size: 31px;
+  }
+
+  .camera-shell {
+    padding: 6px;
+  }
+
+  .viewfinder {
+    min-height: 210px;
+  }
+
+  .filter-preset {
+    flex-basis: 88px;
+    min-width: 88px;
+  }
+
+  .filter-swatch {
+    height: 65px;
+  }
+
+  .bottom-readout b {
+    font-size: 6px;
+  }
+}
+
+/* Touch and accessibility */
+@media (hover: none) {
+  .filter-preset:hover {
+    transform: none;
+  }
+
+  .filter-preset,
+  .camera-actions button,
+  .shutter,
+  .switch {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

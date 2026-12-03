@@ -5,7 +5,19 @@ import {
   RotateCcw, Settings2, Timer, Zap, X, Video
 } from 'lucide-react';
 
-type Preset = 'cybershot' | 'warm' | 'party' | 'everyday';
+type Preset =
+  | 'cybershot'
+  | 'warm'
+  | 'party'
+  | 'everyday'
+  | 'disposable'
+  | 'softfade'
+  | 'coolblue'
+  | 'mono'
+  | 'pinkflash'
+  | 'golden'
+  | 'retrogreen'
+  | 'sepia';
 type Theme = 'silver' | 'graphite' | 'champagne' | 'ice' | 'rose';
 
 const THEMES: {
@@ -67,6 +79,70 @@ const PRESETS: {
     filter: 'saturate(1.28) contrast(1.08) brightness(1.04)',
     warmth: 0,
     grain: 0.08
+  },
+  {
+    id: 'disposable',
+    name: 'DISPOSABLE CAM',
+    note: 'Film snapshot · faded edges',
+    filter: 'sepia(.18) saturate(1.3) contrast(1.18) brightness(1.04)',
+    warmth: 0.12,
+    grain: 0.28
+  },
+  {
+    id: 'softfade',
+    name: 'SOFT FADE',
+    note: 'Muted tones · gentle light',
+    filter: 'saturate(.78) contrast(.88) brightness(1.08)',
+    warmth: 0.08,
+    grain: 0.12
+  },
+  {
+    id: 'coolblue',
+    name: 'COOL BLUE',
+    note: 'Icy tones · blue shadows',
+    filter: 'saturate(1.12) contrast(1.08) hue-rotate(8deg)',
+    warmth: -0.08,
+    grain: 0.1
+  },
+  {
+    id: 'mono',
+    name: 'MONO 2003',
+    note: 'Classic monochrome',
+    filter: 'grayscale(1) contrast(1.16) brightness(1.03)',
+    warmth: 0,
+    grain: 0.16
+  },
+  {
+    id: 'pinkflash',
+    name: 'PINK FLASH',
+    note: 'Rosy highlights · playful',
+    filter: 'sepia(.08) saturate(1.32) hue-rotate(325deg) contrast(1.08)',
+    warmth: 0.1,
+    grain: 0.12
+  },
+  {
+    id: 'golden',
+    name: 'GOLDEN HOUR',
+    note: 'Warm light · sunset glow',
+    filter: 'sepia(.22) saturate(1.22) brightness(1.08) contrast(1.02)',
+    warmth: 0.2,
+    grain: 0.08
+  },
+  {
+    id: 'retrogreen',
+    name: 'RETRO GREEN',
+    note: 'Vintage tint · nostalgic',
+    filter: 'sepia(.12) saturate(.9) hue-rotate(28deg) contrast(1.12)',
+    warmth: 0.04,
+    grain: 0.2
+  },
+  {
+    id: 'sepia',
+    name: 'SEPIA CLASSIC',
+    note: 'Old photograph · timeless',
+    filter: 'sepia(.72) contrast(1.08) brightness(1.02)',
+    warmth: 0.16,
+    grain: 0.18
   }
 ];
 
@@ -703,17 +779,40 @@ const startCamera = async (
             <div className="range-control"><label htmlFor="grain-range">FILM GRAIN <b>{grain}%</b></label><input id="grain-range" type="range" min="0" max="100" step="5" value={grain} onChange={e => setGrain(Number(e.target.value))} /></div>
           </div>
 
-          <div className="control-card">
-            <div className="control-title">
-              <span>03 / CAMERA PROFILE</span>
-              <span className="tiny-tag">SELECT ONE</span>
-            </div>
+          <div className="control-card filter-card">
+  <div className="control-title">
+    <span>03 / FILTER STUDIO</span>
+    <span className="tiny-tag">12 LOOKS</span>
+  </div>
 
-            <label className="field-label" htmlFor="preset-select">CAMERA PRESET</label>
-            <select id="preset-select" className="digicam-select" value={preset} onChange={e => setPreset(e.target.value as Preset)}>
-              {PRESETS.map(p => <option key={p.id} value={p.id}>{p.name} · {p.note}</option>)}
-            </select>
-          </div>
+  <div className="filter-heading">
+    <div>
+      <b>{active.name}</b>
+      <small>{active.note}</small>
+    </div>
+    <span>LIVE PREVIEW</span>
+  </div>
+
+  <div className="filter-carousel">
+    {PRESETS.map((p, index) => (
+      <button
+        key={p.id}
+        className={`filter-preset ${preset === p.id ? 'selected' : ''}`}
+        onClick={() => setPreset(p.id)}
+        aria-pressed={preset === p.id}
+      >
+        <span
+          className={`filter-swatch filter-swatch-${p.id}`}
+          style={{ filter: p.filter }}
+        >
+          <i />
+        </span>
+        <b>{String(index + 1).padStart(2, '0')}</b>
+        <small>{p.name}</small>
+      </button>
+    ))}
+  </div>
+</div>
 
           <div className="control-card theme-card">
             <div className="control-title">
