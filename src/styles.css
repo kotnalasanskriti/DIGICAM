@@ -1374,3 +1374,53 @@ input {
     -webkit-tap-highlight-color: transparent;
   }
 }
+/* FIXED CAMERA + INDEPENDENT SCROLLING CONTROLS */
+
+@media (min-width: 561px) {
+  .app-layout {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .camera-panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: start;
+    overflow: hidden;
+  }
+
+  .controls-panel {
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-layout {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .camera-panel {
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    z-index: 5;
+  }
+
+  .controls-panel {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .controls-panel::-webkit-scrollbar {
+    display: none;
+  }
+}
