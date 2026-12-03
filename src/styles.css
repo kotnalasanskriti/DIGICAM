@@ -1477,3 +1477,181 @@ input {
     display: none;
   }
 }
+
+/* =========================================
+   DIGICAM FILTER STUDIO FIX
+   Visible filter cards + horizontal scrolling
+   ========================================= */
+
+.filter-card {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 190px;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--ui-text);
+}
+
+.filter-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-heading b {
+  font-size: 11px;
+  letter-spacing: .07em;
+}
+
+.filter-heading small,
+.filter-heading > span {
+  font: 8px 'DM Mono', monospace;
+  color: var(--ui-muted);
+}
+
+.filter-carousel {
+  display: flex !important;
+  flex-direction: row;
+  gap: 9px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  padding: 5px 2px 12px;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+}
+
+.filter-preset {
+  flex: 0 0 82px;
+  min-width: 82px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 5px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-bg-soft);
+  color: var(--ui-text);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.filter-preset.selected {
+  border: 1px solid var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+.filter-swatch {
+  display: block;
+  position: relative;
+  width: 62px;
+  height: 57px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  background: linear-gradient(135deg, #d4c5ae, #77858b, #30383b);
+}
+
+.filter-swatch i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 20%,
+    #ffffff35 50%,
+    transparent 75%
+  );
+}
+
+.filter-swatch-cybershot {
+  background: linear-gradient(135deg, #dce8e9, #83969a, #38464c);
+}
+
+.filter-swatch-warm {
+  background: linear-gradient(135deg, #f2d5a8, #bd9068, #745345);
+}
+
+.filter-swatch-party {
+  background: linear-gradient(135deg, #fa9c76, #853d69, #292c43);
+}
+
+.filter-swatch-everyday {
+  background: linear-gradient(135deg, #d5e5a8, #79a878, #385b51);
+}
+
+.filter-swatch-disposable {
+  background: linear-gradient(135deg, #f1c99e, #b47f5e, #655044);
+}
+
+.filter-swatch-softfade {
+  background: linear-gradient(135deg, #eee1d6, #c9b9ae, #928d8d);
+}
+
+.filter-swatch-coolblue {
+  background: linear-gradient(135deg, #d1e8f5, #789fb8, #344c68);
+}
+
+.filter-swatch-mono {
+  background: linear-gradient(135deg, #eeeeee, #858585, #252525);
+}
+
+.filter-swatch-pinkflash {
+  background: linear-gradient(135deg, #f5c6d8, #c47b9e, #734b70);
+}
+
+.filter-swatch-golden {
+  background: linear-gradient(135deg, #fff0a8, #e1a44e, #986043);
+}
+
+.filter-swatch-retrogreen {
+  background: linear-gradient(135deg, #d9dfb1, #89966c, #495744);
+}
+
+.filter-swatch-sepia {
+  background: linear-gradient(135deg, #e6c99f, #a47b50, #594332);
+}
+
+.filter-preset b {
+  font: 8px 'DM Mono', monospace;
+  color: var(--ui-accent);
+}
+
+.filter-preset small {
+  font-size: 7px;
+  text-align: center;
+  line-height: 1.35;
+  color: var(--ui-text);
+}
+
+@media (max-width: 560px) {
+  .filter-card {
+    min-height: 185px;
+  }
+
+  .filter-carousel {
+    scrollbar-width: none;
+  }
+
+  .filter-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-preset {
+    flex-basis: 79px;
+    min-width: 79px;
+  }
+}
