@@ -1424,3 +1424,56 @@ input {
     display: none;
   }
 }
+
+/* =====================================
+   FIXED VIEWFINDER + SCROLLABLE SETTINGS
+   ===================================== */
+
+/* Desktop */
+@media (min-width: 561px) {
+  .workspace {
+    align-items: start;
+  }
+
+  .camera-column {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    z-index: 2;
+  }
+
+  .controls-column {
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 8px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .workspace {
+    align-items: start;
+  }
+
+  .camera-column {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    z-index: 5;
+  }
+
+  .controls-column {
+    max-height: 42dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 20px;
+  }
+
+  .controls-column::-webkit-scrollbar {
+    display: none;
+  }
+}
